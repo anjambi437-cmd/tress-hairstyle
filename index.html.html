@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tress Hairstyle — Mobile Hair Service</title>
+  <meta name="description" content="Tress Hairstyle: mobile hairstyling service — house-to-house stylists, easy booking, gallery of looks." />
+  <style>
+    :root{--accent:#d06b9a;--muted:#6b6b6b;--bg:#fff;--card:#fafafa}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, Arial, sans-serif;line-height:1.5;margin:0;background:linear-gradient(180deg,#fff,#fff);color:#111}
+    header{background:linear-gradient(90deg,var(--accent),#9f5aa8);color:white;padding:28px 16px}
+    .container{max-width:980px;margin:0 auto;padding:20px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-weight:700}
+    h1{font-size:clamp(20px,3vw,28px);margin:0}
+    p.lead{margin:10px 0 0;color:rgba(255,255,255,0.9)}
+    main{padding:24px 16px}
+    .grid{display:grid;grid-template-columns:1fr;gap:18px}
+    @media(min-width:840px){.grid{grid-template-columns:2fr 1fr}}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    .muted{color:var(--muted)}
+    .services-list{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+    .service{padding:12px;border-radius:10px;background:white;border:1px solid #eee}
+    .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    @media(min-width:640px){.gallery{grid-template-columns:repeat(3,1fr)}}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    form label{display:block;font-size:13px;margin-bottom:6px}
+    input,select,textarea,button{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;font-size:14px}
+    button{background:var(--accent);color:white;border:0;padding:12px;font-weight:600;cursor:pointer}
+    .small{font-size:13px;color:var(--muted)}
+    footer{text-align:center;padding:18px;color:var(--muted);font-size:13px}
+    .hero-row{display:flex;flex-direction:column;gap:12px}
+    @media(min-width:840px){.hero-row{flex-direction:row;align-items:center;justify-content:space-between}}
+    .hero-text{max-width:62%}
+    .cta-row{display:flex;gap:10px}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,0.06);font-weight:600}
+    .note{font-size:13px;color:var(--muted);margin-top:8px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="logo">T</div>
+        <div>
+          <h1>Tress Hairstyle</h1>
+          <p class="lead">Mobile hairstyling — skilled stylists travel from house to house. Book easy, get beautiful.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+      <div>
+        <div class="card">
+          <div class="hero-row">
+            <div class="hero-text">
+              <h2>What is Tress Hairstyle?</h2>
+              <p class="muted">Tress Hairstyle is a mobile hair service that connects customers with professional hairstylists who operate house-to-house. Our stylists bring tools, products, and creativity — you pick the look and the place. Perfect for busy people, events, or when you want salon-quality hair from home.</p>
+              <div class="note">Services: braids, twists, braiding with extensions, blowouts, styling for events, and more. Prices and availability vary by stylist.</div>
+            </div>
+            <div class="badge">House-to-house stylists</div>
+          </div>
+
+          <h3 style="margin-top:18px">Popular Services</h3>
+          <div class="services-list">
+            <div class="service"><strong>Braid styles</strong> — Box braids, cornrows, feed-in braids. (Duration: 3–8 hrs)</div>
+            <div class="service"><strong>Protective styles</strong> — Twists, Senegalese twists, crochet. (Duration: 2–6 hrs)</div>
+            <div class="service"><strong>Event styling</strong> — Updos, sleek styles, bridal styling. (Duration: 1–3 hrs)</div>
+            <div class="service"><strong>Blowout & finish</strong> — Wash, blow-dry, style. (Duration: 1–2 hrs)</div>
+          </div>
+        </div>
+
+        <div style="height:18px"></div>
+
+        <div class="card">
+          <h3>Gallery — Hairstyle examples</h3>
+             <div class="gallery" id="gallery">
+            <img src="IMG-20240826-WA0001.jpg" alt="braids example">
+            <img src="IMG-20250923-WA0000.jpg" alt="twist example">
+            <img src="90a2b6fb9a9fb59b7d6edc608a359a1d.jpg" alt="updo example">
+          </div>
+        </div>
+      </div>
+      <aside>
+        <div class="card">
+          <h3>Book a stylist</h3>
+          <p class="small">Fill this form to request a booking. A stylist will confirm with a call or message.</p>
+          <form id="bookingForm" onsubmit="handleSubmit(event)">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" placeholder="Jane Doe" required>
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" placeholder="+254 7XX XXX XXX" required>
+            <label for="service">Service</label>
+            <select id="service" name="service" required>
+              <option value="">Choose a service...</option>
+              <option>Box braids</option>
+              <option>Twists</option>
+              <option>Blowout & styling</option>
+              <option>Event updo</option>
+              <option>Other (consult)</option>
+            </select>
+
+            <label for="date">Preferred date</label>
+            <input id="date" name="date" type="date">
+
+            <label for="notes">Notes (location, hair length, allergies)</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="E.g., 3-hour appointment, 2-day notice..."></textarea>
+
+            <div style="margin-top:10px">
+              <button type="submit">Request booking</button>
+            </div>
+          </form>
+        <div style="height:14px"></div>
+
+        <div class="card">
+          <h4>Contact & availability</h4>
+          <p class="muted small">Phone: +254 7XX XXX XXX<br>Service area: Nairobi + nearby suburbs (customize as needed)<br>Hours: Mon–Sat, 8:00–18:00</p>
+          <div style="height:12px"></div>
+        </div>
+      </aside>
+    </section>
+   <div style="height:18px"></div>
+    <div class="container">
+      <div class="small">© Tress Hairstyle — Mobile Hair Service</div>
+    </div>
+  </footer>
+</body>
+</html>
